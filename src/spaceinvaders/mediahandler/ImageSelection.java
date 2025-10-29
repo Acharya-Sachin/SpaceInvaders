@@ -1,6 +1,7 @@
 package spaceinvaders.mediahandler;
 
 import java.awt.Image;
+import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URI;
@@ -58,11 +59,26 @@ public class ImageSelection {
 
         // If no URL is provided or URL fails, load the default resource
         try {
-            return ImageIO.read(ImageSelection.class.getResource(defaultResourcePath));
-        } catch (IOException e) {
-            GameExceptions.showErrorDialog("Failed to load default " + imageType + " image: " + e.getMessage());
-        }
-
+            var url = ImageSelection.class.getResource(defaultResourcePath);
+            if (url != null) {
+                var img = ImageIO.read(url);
+                if (img != null) {
+                    return img;
+                }
+            }
+        } catch (IOException ignored) {
+                try {
+                    File f = new File("src" + defaultResourcePath);
+                    if (!f.exists()){
+                        GameExceptions.showErrorDialog("File not found: " + f.getPath()); }
+                    var img = ImageIO.read(f);
+                    if (img == null) { GameExceptions.showErrorDialog("Not an image: " + f.getPath()); }
+                    return img;
+                } catch (IOException e) {
+                    GameExceptions.showErrorDialog("Failed to load default " + imageType + " image: " + e.getMessage());
+                } 
+            }
         return null;
-    }
+}
+
 }
