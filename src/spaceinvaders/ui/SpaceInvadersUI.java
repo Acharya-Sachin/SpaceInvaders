@@ -1,10 +1,18 @@
-package spaceinvaders;
+package spaceinvaders.ui;
 
-import java.awt.*;
-import java.awt.event.*;
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.util.ArrayList;
 import java.util.Random;
-import javax.swing.*;
+
+import javax.swing.JPanel;
+import javax.swing.Timer;
+
+import spaceinvaders.mediahandler.ImageSelection;
 
 public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListener {
 

@@ -1,7 +1,7 @@
-package spaceinvaders;
+package spaceinvaders.ui;
 
-import java.awt.*;
-import java.awt.event.*;
+import java.awt.Rectangle;
+import java.awt.event.KeyEvent;
 import java.util.Iterator;
 
 public class ListenerActions {
