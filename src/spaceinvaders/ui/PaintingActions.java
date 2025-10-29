@@ -1,6 +1,8 @@
-package spaceinvaders;
+package spaceinvaders.ui;
 
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.Image;
 
 public class PaintingActions {
 

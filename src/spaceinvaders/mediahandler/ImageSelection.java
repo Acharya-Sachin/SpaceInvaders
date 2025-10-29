@@ -1,12 +1,15 @@
-package spaceinvaders;
+package spaceinvaders.mediahandler;
 
-import java.awt.*;
+import java.awt.Image;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
+
 import javax.imageio.ImageIO;
-import javax.swing.*;
+import javax.swing.JOptionPane;
+
+import spaceinvaders.GameExceptions;
 
 public class ImageSelection {
     private Image shooterImage;
@@ -21,8 +24,8 @@ public class ImageSelection {
     }
 
     public void setGameImages() {
-        shooterImage = loadImage("shooter", "./resources/ShooterImage.png");
-        invaderImage = loadImage("invader", "./resources/InvaderImage.png");
+        shooterImage = loadImage("shooter", "/spaceinvaders/resources/images/ShooterImage.png");
+        invaderImage = loadImage("invader", "/spaceinvaders/resources/images/InvaderImage.png");
     }
 
     private static Image loadImage(String imageType, String defaultResourcePath) {
