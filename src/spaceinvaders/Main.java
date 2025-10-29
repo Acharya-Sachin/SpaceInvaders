@@ -4,6 +4,7 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
 import spaceinvaders.ui.SpaceInvadersUI;
+import spaceinvaders.ui.menubar.GameMenuBar;
 
 
 public class Main {
@@ -11,6 +12,7 @@ public class Main {
         SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame("Space Invaders with Images");
             SpaceInvadersUI game = new SpaceInvadersUI();
+            frame.setJMenuBar(new GameMenuBar());
             frame.add(game);
             frame.setSize(600, 700);
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
