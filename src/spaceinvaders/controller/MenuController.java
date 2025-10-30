@@ -2,11 +2,11 @@ package spaceinvaders.controller;
 
 import spaceinvaders.ui.SpaceInvadersUI;
 
-public class MenuConteoller {
+public class MenuController {
 
     private final SpaceInvadersUI game;
 
-    public MenuConteoller(SpaceInvadersUI game) {
+    public MenuController(SpaceInvadersUI game) {
         this.game = game;
     }
 
