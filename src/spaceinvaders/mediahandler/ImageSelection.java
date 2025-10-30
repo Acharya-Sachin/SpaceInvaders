@@ -29,6 +29,14 @@ public class ImageSelection {
         invaderImage = loadImage("invader", "/spaceinvaders/resources/images/InvaderImage.png");
     }
 
+    public void overrideShooter(Image img) {
+        this.shooterImage = img;
+    }
+
+    public void overrideInvader(Image img) {
+        this.invaderImage = img;
+    }
+
     private static Image loadImage(String imageType, String defaultResourcePath) {
         String imageUrl = JOptionPane.showInputDialog(null,
                 "Enter URL for " + imageType + " image (or leave blank for default):");
@@ -81,4 +89,28 @@ public class ImageSelection {
         return null;
 }
 
+ public static Image loadImageFromFile(File file) {
+        try {
+            var img = ImageIO.read(file);
+            if (img == null) throw new IOException("Not an image: " + file.getName());
+            return img;
+        } catch (IOException e) {
+            GameExceptions.showErrorDialog("File load error: " + e.getMessage());
+            return null;
+        }
+    }
+
+ public static Image loadImageFromURL(String rawUrl) {
+        try {
+            URI uri = new URI(rawUrl);
+            var img = ImageIO.read(uri.toURL());
+            if (img == null) throw new IOException("URL reachable but not an image.");
+            return img;
+        } catch (URISyntaxException | MalformedURLException e) {
+            GameExceptions.showErrorDialog("Bad URL: " + e.getMessage());
+        } catch (IOException e) {
+            GameExceptions.showErrorDialog("URL load error: " + e.getMessage());
+        }
+        return null;
+    }
 }
