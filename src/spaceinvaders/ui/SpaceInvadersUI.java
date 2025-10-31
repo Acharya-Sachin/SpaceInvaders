@@ -92,7 +92,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         paintingActions.drawInvaders(g, invaderboxes, imageSelection.getInvaderImage(), this);
 
         // Draw bullets (bullets)
-        paintingActions.drawBullets(g, bullets);
+        paintingActions.drawBullets(g, bullets, this);
     }
 
     public int getShooterWidth() {
@@ -117,6 +117,10 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     
     public void imageSelection_setInvaderImage(Image img) {
          imageSelection.overrideInvader(img); repaint();
+    }
+
+    public BulletStyle getBulletStyle() {
+        return bulletstyle;
     }
 
     public void setBulletStyle(spaceinvaders.mediahandler.BulletStyle style) {
