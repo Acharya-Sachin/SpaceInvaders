@@ -24,6 +24,20 @@ public class MenuController {
         }
     }
 
+    public void setImageCustom(ImageTarget target) {
+    String[] opts = { "Pick File…", "Enter URL…" };
+    int choice = JOptionPane.showOptionDialog(
+            null, "Choose image source:", "Custom Image",
+            JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
+            null, opts, opts[0]);
+
+    if (choice == 0) {
+        setImageFromFile(target);
+    } else if (choice == 1) {
+        setImageFromURL(target);
+    }
+}
+
     public void setImageFromURL(ImageTarget target) {
          String url = JOptionPane.showInputDialog(null, "Enter image URL (http/https):");
         if (url != null && !url.isBlank()) {

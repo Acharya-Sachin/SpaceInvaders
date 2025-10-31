@@ -31,9 +31,9 @@ public class ShooterImageMenu extends JMenu {
 
         addSeparator();
 
-        // add(item("Custom", () -> {
-        //         // Trigger custom image selection via the controller
-        // }));
+        add(item("Custom", () -> {
+                c.setImageCustom(ImageTarget.SHOOTER);
+        }));
 
     }
 
