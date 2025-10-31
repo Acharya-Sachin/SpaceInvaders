@@ -16,21 +16,25 @@ public class MusicMenu extends JMenu {
         this.c = c;
 
         add(item("🎮 Retro Vibe", () -> {
-            
+            c.playMusicPreset("spaceinvaders/resources/music/retro_vibe.wav");
         }));
 
         add(item("🚀 Sci-Fi Ambience", () -> {
-            
+            c.playMusicPreset("spaceinvaders/resources/music/scifi_ambience.wav");
         }));
 
         add(item("🔫 Battle Themes", () -> {
-            
+            c.playMusicPreset("spaceinvaders/resources/music/battle_theme.wav");
         }));
 
         addSeparator();
 
         add(item("🔊 Custom", () -> {
-               
+        }));
+
+        addSeparator();
+        add(item("⏹ Stop Music", () -> {
+            c.stopMusic();
         }));
 
     }
