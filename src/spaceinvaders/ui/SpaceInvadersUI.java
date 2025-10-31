@@ -13,6 +13,7 @@ import java.util.Random;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
+import spaceinvaders.controller.ShootingController;
 import spaceinvaders.mediahandler.BulletStyle;
 import spaceinvaders.mediahandler.ImageSelection;
 
@@ -27,6 +28,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     public final ImageSelection imageSelection;
     private final PaintingActions paintingActions;
     private BulletStyle bulletstyle = new BulletStyle(BulletStyle.Kind.TRIANGLE);
+    private final ShootingController shootingController;
     private int shooter_width = 50;
     private int shooter_height = 60;
     private int shooter_X_Coordinate = 200;
@@ -44,7 +46,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         listenerActions = new ListenerActions();
         imageSelection = new ImageSelection();
         paintingActions = new PaintingActions();
-        // For debugging
+        shootingController = new ShootingController(this);
 
         // Set images
         imageSelection.setGameImages();
@@ -126,6 +128,10 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     public void setBulletStyle(spaceinvaders.mediahandler.BulletStyle style) {
         this.bulletstyle  = style;
         repaint();
+    }
+
+    public ShootingController getShootingController() {
+        return shootingController;
     }
 
 
