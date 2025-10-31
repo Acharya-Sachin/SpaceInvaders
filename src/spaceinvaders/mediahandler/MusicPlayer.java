@@ -3,7 +3,6 @@ package spaceinvaders.mediahandler;
 import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
 import java.net.URL;
 
 import javax.sound.sampled.AudioInputStream;
@@ -19,19 +18,28 @@ public class MusicPlayer {
 
     public void playResourceLoop(String resourcePath) {
         stop();
-        try (InputStream in = MusicPlayer.class.getResourceAsStream(resourcePath)) {
+        try {
             if (!resourcePath.toLowerCase().endsWith(".wav")) {
                 GameExceptions.showErrorDialog("Unsupported music format: " + resourcePath);
                 return;
             }
-            if (in == null) throw new IOException("Resource not found: " + resourcePath);
-            try (BufferedInputStream bin = new BufferedInputStream(in)) {
-                AudioInputStream ais = AudioSystem.getAudioInputStream(bin);
+            URL url = MusicPlayer.class.getResource(resourcePath.startsWith("/") ? resourcePath : "/" + resourcePath);
+            if (url == null) {
+                GameExceptions.showErrorDialog("Music resource not found: " + resourcePath);
+                return;
+            }   
+            try{
+                AudioInputStream ais = AudioSystem.getAudioInputStream(url);
                 clip = AudioSystem.getClip();
                 clip.open(ais);
+                clip.setFramePosition(0);
                 clip.loop(Clip.LOOP_CONTINUOUSLY);
+                clip.start();
+            } catch (UnsupportedAudioFileException e) {
+                GameExceptions.showErrorDialog("Unsupported audio file: " + e.getMessage());
+                stop();
             }
-        } catch (UnsupportedAudioFileException | LineUnavailableException | IOException e) {
+        } catch (LineUnavailableException | IOException e) {
             GameExceptions.showErrorDialog("Music error (resource): " + e.getMessage());
             stop();
         }
