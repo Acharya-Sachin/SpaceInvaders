@@ -17,8 +17,7 @@ public class MenuController {
     }
 
     public void setImagePreset(ImageTarget target, String resourcepath) {
-        var imagetype = target.toString().toLowerCase();
-        Image img = ImageSelection.loadImage(imagetype, resourcepath);
+        Image img = ImageSelection.loadImageFromResource(resourcepath);
         if (img != null){
             applyImage(target,img);
         }
@@ -64,10 +63,10 @@ public class MenuController {
     private void applyImage(ImageTarget target, Image img) {
         switch (target) {
             case SHOOTER:
-                game.imageSelection.overrideShooter(img);
+                game.imageSelection_setShooterImage(img);
                 break;
             case INVADER:
-                game.imageSelection.overrideInvader(img);
+                game.imageSelection_setInvaderImage(img);
                 break;
             case BULLET:
                 // game.imageSelection.overrideBullet(img);

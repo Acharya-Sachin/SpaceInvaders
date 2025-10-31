@@ -89,6 +89,31 @@ public class ImageSelection {
         return null;
 }
 
+ public static Image loadImageFromResource(String resourcePath) {
+    try {
+            var url = ImageSelection.class.getResource(resourcePath);
+            if (url != null) {
+                var img = ImageIO.read(url);
+                if (img != null) {
+                    return img;
+                }
+            }
+        } catch (IOException ignored) {
+                try {
+                    File f = new File("src" + resourcePath);
+                    if (!f.exists()){
+                        GameExceptions.showErrorDialog("File not found: " + f.getPath()); }
+                    var img = ImageIO.read(f);
+                    if (img == null) { GameExceptions.showErrorDialog("Not an image: " + f.getPath()); }
+                    return img;
+                } catch (IOException e) {
+                    GameExceptions.showErrorDialog("Failed to load preset " + " image: " + e.getMessage());
+                } 
+            }
+        return null;
+   
+    }
+
  public static Image loadImageFromFile(File file) {
         try {
             var img = ImageIO.read(file);
