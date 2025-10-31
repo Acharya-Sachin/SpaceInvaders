@@ -2,6 +2,7 @@ package spaceinvaders.ui;
 
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
@@ -108,8 +109,14 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         shooter_X_Coordinate = shooter_X;
     }
 
-    // These are the characters or objects used in the game. Create a shooter class
-    // thing.
+    public void imageSelection_setShooterImage(Image img) { 
+        imageSelection.overrideShooter(img); repaint(); 
+    }
+    
+    public void imageSelection_setInvaderImage(Image img) {
+         imageSelection.overrideInvader(img); repaint();
+    }
+
 
     // Inner class representing falling invaderboxes
     public class InvaderBox {
