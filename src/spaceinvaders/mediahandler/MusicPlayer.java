@@ -20,6 +20,10 @@ public class MusicPlayer {
     public void playResourceLoop(String resourcePath) {
         stop();
         try (InputStream in = MusicPlayer.class.getResourceAsStream(resourcePath)) {
+            if (!resourcePath.toLowerCase().endsWith(".wav")) {
+                GameExceptions.showErrorDialog("Unsupported music format: " + resourcePath);
+                return;
+            }
             if (in == null) throw new IOException("Resource not found: " + resourcePath);
             try (BufferedInputStream bin = new BufferedInputStream(in)) {
                 AudioInputStream ais = AudioSystem.getAudioInputStream(bin);
