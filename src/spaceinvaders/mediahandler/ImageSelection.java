@@ -8,7 +8,6 @@ import java.net.URI;
 import java.net.URISyntaxException;
 
 import javax.imageio.ImageIO;
-import javax.swing.JOptionPane;
 
 import spaceinvaders.GameExceptions;
 
@@ -37,34 +36,7 @@ public class ImageSelection {
         this.invaderImage = img;
     }
 
-    private static Image loadImage(String imageType, String defaultResourcePath) {
-        String imageUrl = JOptionPane.showInputDialog(null,
-                "Enter URL for " + imageType + " image (or leave blank for default):");
-
-        // Need to handle case where url is not an image, ie a png or jpeg.
-        if (imageUrl != null && !imageUrl.isEmpty()) {
-            try {
-                URI uri = new URI(imageUrl);
-                return ImageIO.read(uri.toURL());
-            } catch (IllegalArgumentException e) {
-                GameExceptions.showErrorDialog(
-                        "Illegal Argument " + imageUrl + " : " + e.getMessage()
-                                + "\nLoading default image instead");
-            } catch (URISyntaxException e) {
-                GameExceptions.showErrorDialog(
-                        "URL Syntax error for " + imageUrl + " : " + e.getMessage()
-                                + "\nLoading default image instead");
-            } catch (MalformedURLException e) {
-                GameExceptions.showErrorDialog(
-                        "Malformed URL for " + imageUrl + " : " + e.getMessage()
-                                + "\nLoading default image instead");
-            } catch (IOException e) {
-                GameExceptions.showErrorDialog(
-                        "Failed to load " + imageUrl + " : " + e.getMessage()
-                                + "\nLoading default image instead");
-            }
-        }
-
+    public static Image loadImage(String imageType, String defaultResourcePath) {
         // If no URL is provided or URL fails, load the default resource
         try {
             var url = ImageSelection.class.getResource(defaultResourcePath);
@@ -88,6 +60,31 @@ public class ImageSelection {
             }
         return null;
 }
+
+ public static Image loadImageFromResource(String resourcePath) {
+    try {
+            var url = ImageSelection.class.getResource(resourcePath);
+            if (url != null) {
+                var img = ImageIO.read(url);
+                if (img != null) {
+                    return img;
+                }
+            }
+        } catch (IOException ignored) {
+                try {
+                    File f = new File("src" + resourcePath);
+                    if (!f.exists()){
+                        GameExceptions.showErrorDialog("File not found: " + f.getPath()); }
+                    var img = ImageIO.read(f);
+                    if (img == null) { GameExceptions.showErrorDialog("Not an image: " + f.getPath()); }
+                    return img;
+                } catch (IOException e) {
+                    GameExceptions.showErrorDialog("Failed to load preset " + " image: " + e.getMessage());
+                } 
+            }
+        return null;
+   
+    }
 
  public static Image loadImageFromFile(File file) {
         try {

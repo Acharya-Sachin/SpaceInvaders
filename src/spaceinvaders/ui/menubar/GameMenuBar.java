@@ -2,14 +2,16 @@ package spaceinvaders.ui.menubar;
 
 import javax.swing.JMenuBar;
 
+import spaceinvaders.controller.MenuController;
+
 public class GameMenuBar extends JMenuBar {
 
-    public GameMenuBar() {
+    public GameMenuBar(MenuController c) {
         
-        add(new ShooterImageMenu());
-        add(new InvaderImageMenu());
-        add(new BulletImageMenu());
-        add(new MusicMenu());
+        add(new ShooterImageMenu(c));
+        add(new InvaderImageMenu(c));
+        add(new BulletImageMenu(c));
+        add(new MusicMenu(c));
     }
     
 }
