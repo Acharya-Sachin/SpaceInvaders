@@ -11,6 +11,7 @@ public class GameMenuBar extends JMenuBar {
         add(new ShooterImageMenu(c));
         add(new InvaderImageMenu(c));
         add(new BulletImageMenu(c));
+        add(new MusicMenu(c));
     }
     
 }
