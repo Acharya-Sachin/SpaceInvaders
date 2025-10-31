@@ -37,7 +37,7 @@ public class ImageSelection {
         this.invaderImage = img;
     }
 
-    private static Image loadImage(String imageType, String defaultResourcePath) {
+    public static Image loadImage(String imageType, String defaultResourcePath) {
         String imageUrl = JOptionPane.showInputDialog(null,
                 "Enter URL for " + imageType + " image (or leave blank for default):");
 

@@ -1,5 +1,11 @@
 package spaceinvaders.controller;
 
+import java.awt.Image;
+
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+
+import spaceinvaders.mediahandler.ImageSelection;
 import spaceinvaders.ui.SpaceInvadersUI;
 
 public class MenuController {
@@ -11,19 +17,57 @@ public class MenuController {
     }
 
     public void setImagePreset(ImageTarget target, String resourcepath) {
-        
-    }
-
-    public void setImageFromURL(ImageTarget target, String rawUrl) {
-        
+        var imagetype = target.toString().toLowerCase();
+        Image img = ImageSelection.loadImage(imagetype, resourcepath);
+        if (img != null){
+            applyImage(target,img);
+        }
     }
 
     public void setImageFromURL(ImageTarget target) {
+         String url = JOptionPane.showInputDialog(null, "Enter image URL (http/https):");
+        if (url != null && !url.isBlank()) {
+            Image img = ImageSelection.loadImageFromURL(url.trim());
+            if (img != null) applyImage(target, img);
+        }
+        
+    }
+
+    public void setImageFromFile(ImageTarget target) {
+
+         var file = new JFileChooser();
+        if (file.showOpenDialog(null) == JFileChooser.APPROVE_OPTION) {
+            Image img = ImageSelection.loadImageFromFile(file.getSelectedFile());
+            if (img != null) applyImage(target, img);
+        }
         
     }
 
     // public void setBulletKind(BulletStyle.kind) {
         
     // }
+
+    private void applyImage(ImageTarget target, Image img) {
+        switch (target) {
+            case SHOOTER:
+                game.imageSelection.overrideShooter(img);
+                break;
+            case INVADER:
+                game.imageSelection.overrideInvader(img);
+                break;
+            case BULLET:
+                // game.imageSelection.overrideBullet(img);
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown ImageTarget: " + target);
+        }
+    }
+
+    public void playMusicPreset(String resourcePath) { // code to play preset music
+    }
+    public void playMusicFromFile() { // code to play music from file
+    }
+    public void stopMusic() { // code to stop music
+        }
     
 }
