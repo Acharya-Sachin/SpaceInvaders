@@ -30,6 +30,17 @@ public class MusicMenu extends JMenu {
         addSeparator();
 
         add(item("🔊 Custom", () -> {
+            String[] opts = { "Pick File…", "Enter URL…" };
+            int choice = javax.swing.JOptionPane.showOptionDialog(
+                    null, "Choose music source:", "Custom Music",
+                    javax.swing.JOptionPane.DEFAULT_OPTION, javax.swing.JOptionPane.PLAIN_MESSAGE,
+                    null, opts, opts[0]);
+
+            if (choice == 0) {
+                c.playMusicFromFile();
+            } else if (choice == 1) {
+                c.playMusicFromURL();
+            }
         }));
 
         addSeparator();
