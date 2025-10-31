@@ -17,15 +17,16 @@ public class BulletImageMenu extends JMenu {
         this.c = c;
 
         add(item("Triangle", () -> {
+            c.setBulletKind(spaceinvaders.mediahandler.BulletStyle.Kind.TRIANGLE);
             
         }));
 
         add(item("Circle", () -> {
-            
+            c.setBulletKind(spaceinvaders.mediahandler.BulletStyle.Kind.CIRCLE);
         }));
 
         add(item("Diamond", () -> {
-            
+            c.setBulletKind(spaceinvaders.mediahandler.BulletStyle.Kind.DIAMOND);
         }));
 
         addSeparator();
