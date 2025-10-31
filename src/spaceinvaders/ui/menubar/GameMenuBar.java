@@ -9,6 +9,7 @@ public class GameMenuBar extends JMenuBar {
     public GameMenuBar(MenuController c) {
         
         add(new ShooterImageMenu(c));
+        add(new InvaderImageMenu(c));
     }
     
 }
