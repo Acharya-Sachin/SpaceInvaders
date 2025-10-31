@@ -1,0 +1,104 @@
+package spaceinvaders.controller;
+
+import java.awt.Image;
+
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+
+import spaceinvaders.mediahandler.BulletStyle;
+import spaceinvaders.mediahandler.ImageSelection;
+import spaceinvaders.mediahandler.MusicPlayer;
+import spaceinvaders.ui.SpaceInvadersUI;
+
+public class MenuController {
+
+    private final SpaceInvadersUI game;
+    private final MusicPlayer music = new MusicPlayer();
+
+    public MenuController(SpaceInvadersUI game) {
+        this.game = game;
+    }
+
+    public void setImagePreset(ImageTarget target, String resourcepath) {
+        Image img = ImageSelection.loadImageFromResource(resourcepath);
+        if (img != null){
+            applyImage(target,img);
+        }
+    }
+
+    public void setImageCustom(ImageTarget target) {
+    String[] opts = { "Pick File…", "Enter URL…" };
+    int choice = JOptionPane.showOptionDialog(
+            null, "Choose image source:", "Custom Image",
+            JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
+            null, opts, opts[0]);
+
+    if (choice == 0) {
+        setImageFromFile(target);
+    } else if (choice == 1) {
+        setImageFromURL(target);
+    }
+}
+
+    public void setImageFromURL(ImageTarget target) {
+         String url = JOptionPane.showInputDialog(null, "Enter image URL (http/https):");
+        if (url != null && !url.isBlank()) {
+            Image img = ImageSelection.loadImageFromURL(url.trim());
+            if (img != null) applyImage(target, img);
+        }
+        
+    }
+
+    public void setImageFromFile(ImageTarget target) {
+
+         var file = new JFileChooser();
+        if (file.showOpenDialog(null) == JFileChooser.APPROVE_OPTION) {
+            Image img = ImageSelection.loadImageFromFile(file.getSelectedFile());
+            if (img != null) applyImage(target, img);
+        }
+        
+    }
+
+    public void setBulletKind(BulletStyle.Kind kind) {
+        game.setBulletStyle(new BulletStyle(kind));
+    }
+
+    private void applyImage(ImageTarget target, Image img) {
+        switch (target) {
+            case SHOOTER:
+                game.imageSelection_setShooterImage(img);
+                break;
+            case INVADER:
+                game.imageSelection_setInvaderImage(img);
+                break;
+            case BULLET:
+                game.setBulletStyle(new BulletStyle(img));
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown ImageTarget: " + target);
+        }
+    }
+
+    public void playMusicPreset(String resourcePath) { // code to play preset music
+        music.playResourceLoop(resourcePath);
+    }
+
+    public void playMusicFromFile() { // code to play music from file
+        var fileChooser = new JFileChooser();
+        if (fileChooser.showOpenDialog(null) == JFileChooser.APPROVE_OPTION) {
+            music.playFileLoop(fileChooser.getSelectedFile());
+        }
+    }
+
+    public void playMusicFromURL() { // code to play music from URL
+        String url = JOptionPane.showInputDialog(null, "Enter music URL (http/https):");
+        if (url != null && !url.isBlank()) {
+            music.playUrlLoop(url.trim());
+        }
+    }
+    
+    public void stopMusic() { // code to stop music
+        music.stop();
+        }
+    
+}
