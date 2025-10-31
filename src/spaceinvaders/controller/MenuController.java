@@ -7,11 +7,13 @@ import javax.swing.JOptionPane;
 
 import spaceinvaders.mediahandler.BulletStyle;
 import spaceinvaders.mediahandler.ImageSelection;
+import spaceinvaders.mediahandler.MusicPlayer;
 import spaceinvaders.ui.SpaceInvadersUI;
 
 public class MenuController {
 
     private final SpaceInvadersUI game;
+    private final MusicPlayer music = new MusicPlayer();
 
     public MenuController(SpaceInvadersUI game) {
         this.game = game;
@@ -78,10 +80,25 @@ public class MenuController {
     }
 
     public void playMusicPreset(String resourcePath) { // code to play preset music
+        music.playResourceLoop(resourcePath);
     }
+
     public void playMusicFromFile() { // code to play music from file
+        var fileChooser = new JFileChooser();
+        if (fileChooser.showOpenDialog(null) == JFileChooser.APPROVE_OPTION) {
+            music.playFileLoop(fileChooser.getSelectedFile());
+        }
     }
+
+    public void playMusicFromURL() { // code to play music from URL
+        String url = JOptionPane.showInputDialog(null, "Enter music URL (http/https):");
+        if (url != null && !url.isBlank()) {
+            music.playUrlLoop(url.trim());
+        }
+    }
+    
     public void stopMusic() { // code to stop music
+        music.stop();
         }
     
 }
