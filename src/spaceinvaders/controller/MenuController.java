@@ -5,6 +5,7 @@ import java.awt.Image;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
+import spaceinvaders.mediahandler.BulletStyle;
 import spaceinvaders.mediahandler.ImageSelection;
 import spaceinvaders.ui.SpaceInvadersUI;
 
@@ -56,9 +57,9 @@ public class MenuController {
         
     }
 
-    // public void setBulletKind(BulletStyle.kind) {
-        
-    // }
+    public void setBulletKind(BulletStyle.Kind kind) {
+        game.setBulletStyle(new BulletStyle(kind));
+    }
 
     private void applyImage(ImageTarget target, Image img) {
         switch (target) {
@@ -69,7 +70,7 @@ public class MenuController {
                 game.imageSelection_setInvaderImage(img);
                 break;
             case BULLET:
-                // game.imageSelection.overrideBullet(img);
+                game.setBulletStyle(new BulletStyle(img));
                 break;
             default:
                 throw new IllegalArgumentException("Unknown ImageTarget: " + target);

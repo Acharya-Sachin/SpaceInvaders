@@ -13,6 +13,7 @@ import java.util.Random;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
+import spaceinvaders.mediahandler.BulletStyle;
 import spaceinvaders.mediahandler.ImageSelection;
 
 public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListener {
@@ -25,6 +26,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     private final ListenerActions listenerActions;
     public final ImageSelection imageSelection;
     private final PaintingActions paintingActions;
+    private BulletStyle bulletstyle = new BulletStyle(BulletStyle.Kind.TRIANGLE);
     private int shooter_width = 50;
     private int shooter_height = 60;
     private int shooter_X_Coordinate = 200;
@@ -90,7 +92,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         paintingActions.drawInvaders(g, invaderboxes, imageSelection.getInvaderImage(), this);
 
         // Draw bullets (bullets)
-        paintingActions.drawBullets(g, bullets);
+        paintingActions.drawBullets(g, bullets, this);
     }
 
     public int getShooterWidth() {
@@ -115,6 +117,15 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     
     public void imageSelection_setInvaderImage(Image img) {
          imageSelection.overrideInvader(img); repaint();
+    }
+
+    public BulletStyle getBulletStyle() {
+        return bulletstyle;
+    }
+
+    public void setBulletStyle(spaceinvaders.mediahandler.BulletStyle style) {
+        this.bulletstyle  = style;
+        repaint();
     }
 
 
