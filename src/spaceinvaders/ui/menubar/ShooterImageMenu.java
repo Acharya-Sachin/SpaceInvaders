@@ -22,11 +22,11 @@ public class ShooterImageMenu extends JMenu {
         }));
 
         add(item("Dragon", () -> {
-            c.setImagePreset(ImageTarget.SHOOTER, "/spaceinvaders/resources/images/dragon.webp");
+            c.setImagePreset(ImageTarget.SHOOTER, "/spaceinvaders/resources/images/dragon.png");
         }));
 
         add(item("Wolf", () -> {
-            c.setImagePreset(ImageTarget.SHOOTER, "/spaceinvaders/resources/images/wolf.webp");
+            c.setImagePreset(ImageTarget.SHOOTER, "/spaceinvaders/resources/images/wolf.png");
         }));
 
         addSeparator();
