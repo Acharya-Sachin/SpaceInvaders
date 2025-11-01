@@ -55,6 +55,14 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         imageSelection.setGameImages();
 
         setFocusable(true);
+        
+        // Stop continuous firing if the game window loses focus
+        this.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override public void focusLost(java.awt.event.FocusEvent e) {
+                shootingController.stopFiring();
+            }
+        });
+
         addKeyListener(this);
         timer.start();
     }
