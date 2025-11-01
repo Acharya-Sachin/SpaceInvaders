@@ -13,16 +13,16 @@ public class BulletImageMenu extends JMenu {
     public BulletImageMenu(MenuController c) {
         super("Bullet Image");
 
-        add(item("Triangle", () -> {
+        add(item("🔺 Triangle", () -> {
             c.setBulletKind(spaceinvaders.mediahandler.BulletStyle.Kind.TRIANGLE);
             
         }));
 
-        add(item("Circle", () -> {
+        add(item("🔵 Circle", () -> {
             c.setBulletKind(spaceinvaders.mediahandler.BulletStyle.Kind.CIRCLE);
         }));
 
-        add(item("Diamond", () -> {
+        add(item("🔶 Diamond", () -> {
             c.setBulletKind(spaceinvaders.mediahandler.BulletStyle.Kind.DIAMOND);
         }));
 

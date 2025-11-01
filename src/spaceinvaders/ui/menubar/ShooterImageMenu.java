@@ -15,16 +15,16 @@ public class ShooterImageMenu extends JMenu {
 
         super("Shooter Image");
 
-        add(item("Smiley Face", () -> {
-            c.setImagePreset(ImageTarget.SHOOTER, "/spaceinvaders/resources/images/ShooterImage.png");
+        add(item("🚀 SpaceShip", () -> {
+            c.setImagePreset(ImageTarget.SHOOTER, "/spaceinvaders/resources/images/spaceship.png");
         }));
 
-        add(item("Dragon", () -> {
+        add(item("🐉 Dragon", () -> {
             c.setImagePreset(ImageTarget.SHOOTER, "/spaceinvaders/resources/images/dragon.png");
         }));
 
-        add(item("Wolf", () -> {
-            c.setImagePreset(ImageTarget.SHOOTER, "/spaceinvaders/resources/images/wolf.png");
+        add(item("🤖 Optimus Prime", () -> {
+            c.setImagePreset(ImageTarget.SHOOTER, "/spaceinvaders/resources/images/optimus_prime.png");
         }));
 
         addSeparator();

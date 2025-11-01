@@ -24,8 +24,8 @@ public class ImageSelection {
     }
 
     public void setGameImages() {
-        shooterImage = loadImage("shooter", "/spaceinvaders/resources/images/ShooterImage.png");
-        invaderImage = loadImage("invader", "/spaceinvaders/resources/images/InvaderImage.png");
+        shooterImage = loadImage("shooter", "/spaceinvaders/resources/images/spaceship.png");
+        invaderImage = loadImage("invader", "/spaceinvaders/resources/images/ufo.png");
     }
 
     public void overrideShooter(Image img) {

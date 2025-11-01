@@ -14,16 +14,16 @@ public class InvaderImageMenu extends JMenu {
     public InvaderImageMenu(MenuController c) {
         super("Invader Image");
 
-        add(item("Invader1", () -> {
-            c.setImagePreset(ImageTarget.INVADER, "/spaceinvaders/resources/images/InvaderImage.png");
+        add(item("🛸 UFO", () -> {
+            c.setImagePreset(ImageTarget.INVADER, "/spaceinvaders/resources/images/ufo.png");
         }));
 
-        add(item("Invader2", () -> {
-            c.setImagePreset(ImageTarget.INVADER, "/spaceinvaders/resources/images/invader2.png");
+        add(item("😡 Angry Boss", () -> {
+            c.setImagePreset(ImageTarget.INVADER, "/spaceinvaders/resources/images/angry.png");
         }));
 
-        add(item("Invader3", () -> {
-            c.setImagePreset(ImageTarget.INVADER, "/spaceinvaders/resources/images/invader3.png");
+        add(item("👾 Alien Invader", () -> {
+            c.setImagePreset(ImageTarget.INVADER, "/spaceinvaders/resources/images/alien.png");
         }));
 
         addSeparator();
