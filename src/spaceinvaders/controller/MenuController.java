@@ -29,6 +29,9 @@ public class MenuController {
                     syncMusicForMode(newMode);
         }
     }});
+     if (animator.isLinkedMusic()) {
+        syncMusicForMode(animator.getMode());
+    }
     }
 
     public void setImagePreset(ImageTarget target, String resourcepath) {
