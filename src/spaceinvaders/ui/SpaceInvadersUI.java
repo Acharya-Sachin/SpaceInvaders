@@ -84,11 +84,18 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         // Could be used for character keys.
     }
 
+    public BackgroundAnimator getBackgroundAnimator(){
+        return backgroundAnimator;
+    }
+
     @Override
     // Let's move these methods into a separate PaintUI class
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         setBackground(Color.BLACK);
+
+
+        paintingActions.drawBackground(g, null, backgroundAnimator);
 
         // Draw shooter (rectangle)
         paintingActions.drawShooter(g, this);

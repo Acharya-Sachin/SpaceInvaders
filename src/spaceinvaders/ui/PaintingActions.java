@@ -4,11 +4,16 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Image;
 
+import spaceinvaders.mediahandler.BackgroundAnimator;
+
 public class PaintingActions {
 
     public PaintingActions() {
 
     }
+    public void drawBackground(Graphics g, SpaceInvadersUI game, BackgroundAnimator bg) {
+    
+}
 
     public void drawShooter(Graphics g, SpaceInvadersUI game) {
         Image shooter_image = game.imageSelection.getShooterImage();
