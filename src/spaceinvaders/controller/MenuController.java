@@ -107,8 +107,8 @@ public class MenuController {
     if (game.getBackgroundAnimator().isLinkedMusic()) {
         switch (mode) {
             case CALM     -> playMusicPreset("/spaceinvaders/resources/music/scifi_ambience.wav");
-            case PARALLAX -> playMusicPreset("/resources/music/scifi_ambience.wav");
-            case WARP     -> playMusicPreset("/resources/music/retro_vibe.wav");
+            case PARALLAX -> playMusicPreset("/spaceinvaders/resources/music/retro_vibe.wav");
+            case WARP     -> playMusicPreset("/spaceinvaders/resources/music/battle_theme.wav");
             case OFF      -> stopMusic();
         }
     }
