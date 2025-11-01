@@ -5,6 +5,7 @@ import java.awt.Image;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
+import spaceinvaders.GameExceptions;
 import spaceinvaders.mediahandler.BackgroundAnimator;
 import spaceinvaders.mediahandler.BulletStyle;
 import spaceinvaders.mediahandler.ImageSelection;
@@ -52,8 +53,11 @@ public class MenuController {
 }
 
     public void setImageFromURL(ImageTarget target) {
-         String url = JOptionPane.showInputDialog(null, "Enter image URL (http/https):");
-        if (url != null && !url.isBlank()) {
+        String url = JOptionPane.showInputDialog(null, "Enter image URL (http/https):");
+        if(url == null || url.isBlank()){
+             GameExceptions.showErrorDialog("Please enter a URL.");
+        }
+        else if (url != null && !url.isBlank()) {
             Image img = ImageSelection.loadImageFromURL(url.trim());
             if (img != null) applyImage(target, img);
         }

@@ -100,7 +100,12 @@ public class ImageSelection {
  public static Image loadImageFromURL(String rawUrl) {
         try {
             URI uri = new URI(rawUrl);
-            var img = ImageIO.read(uri.toURL());
+          // does NOT accept file paths
+        if (!(rawUrl.startsWith("http://") || rawUrl.startsWith("https://"))){
+                GameExceptions.showErrorDialog("URL must start with http:// or https://");
+            return null;
+        }
+        var img = ImageIO.read(uri.toURL());
             if (img == null) throw new IOException("URL reachable but not an image.");
             return img;
         } catch (URISyntaxException | MalformedURLException e) {
