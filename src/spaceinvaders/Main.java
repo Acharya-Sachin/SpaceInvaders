@@ -13,7 +13,6 @@ public class Main {
             JFrame frame = new JFrame("Space Invaders with Images");
             SpaceInvadersUI game = new SpaceInvadersUI();
             var controller = new spaceinvaders.controller.MenuController(game);
-            frame.setJMenuBar(new spaceinvaders.ui.menubar.GameMenuBar(controller));
             frame.setJMenuBar(new GameMenuBar(controller));
             frame.add(game);
             frame.setSize(600, 700);
