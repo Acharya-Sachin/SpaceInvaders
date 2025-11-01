@@ -19,14 +19,15 @@ public class MenuController {
     public MenuController(SpaceInvadersUI game) {
         this.game = game;
 
-        game.getBackgroundAnimator().addPropertyChangeListener(evt -> {
-        if ("mode".equals(evt.getPropertyName())) {
-            var newMode = (BackgroundAnimator.Mode) evt.getNewValue();
-        if (game.getBackgroundAnimator().isLinkedMusic()) {
-            setBackgroundMode(newMode);  // automatically play correct track
+        var animator = game.getBackgroundAnimator();
+
+        animator.addPropertyChangeListener(evt ->{
+            if ("mode".equals(evt.getPropertyName())) {
+                if (animator.isLinkedMusic()) {
+                    BackgroundAnimator.Mode newMode = (BackgroundAnimator.Mode) evt.getNewValue();
+                    syncMusicForMode(newMode);
         }
-    }
-});
+    }});
     }
 
     public void setImagePreset(ImageTarget target, String resourcepath) {
@@ -112,8 +113,10 @@ public class MenuController {
         }
 
     public void setBackgroundMode(BackgroundAnimator.Mode mode) {
-    game.getBackgroundAnimator().setMode(mode);
-    if (game.getBackgroundAnimator().isLinkedMusic()) {
+        game.getBackgroundAnimator().setMode(mode);
+    }
+
+    private void syncMusicForMode(BackgroundAnimator.Mode mode) {
         switch (mode) {
             case CALM     -> playMusicPreset("/spaceinvaders/resources/music/scifi_ambience.wav");
             case PARALLAX -> playMusicPreset("/spaceinvaders/resources/music/retro_vibe.wav");
@@ -121,11 +124,11 @@ public class MenuController {
             case OFF      -> stopMusic();
         }
     }
-}
+
     public void setBackgroundLinkedMusicEnabled(boolean enabled) {
         game.getBackgroundAnimator().setLinkedMusic(enabled);
         if (!enabled) return;
-        setBackgroundMode(game.getBackgroundAnimator().getMode());
+         syncMusicForMode(game.getBackgroundAnimator().getMode());
     }
     
 }
