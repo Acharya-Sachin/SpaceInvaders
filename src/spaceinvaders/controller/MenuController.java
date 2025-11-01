@@ -18,6 +18,15 @@ public class MenuController {
 
     public MenuController(SpaceInvadersUI game) {
         this.game = game;
+
+        game.getBackgroundAnimator().addPropertyChangeListener(evt -> {
+        if ("mode".equals(evt.getPropertyName())) {
+            var newMode = (BackgroundAnimator.Mode) evt.getNewValue();
+        if (game.getBackgroundAnimator().isLinkedMusic()) {
+            setBackgroundMode(newMode);  // automatically play correct track
+        }
+    }
+});
     }
 
     public void setImagePreset(ImageTarget target, String resourcepath) {

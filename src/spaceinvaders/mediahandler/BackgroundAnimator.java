@@ -2,6 +2,8 @@ package spaceinvaders.mediahandler;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -23,13 +25,21 @@ public final class BackgroundAnimator {
     private Mode mode = Mode.CALM;
     private boolean linkedMusic = true;
     private int density = 80;      
-    private float speedMul = 1.0f;   
+    private float speedMul = 1.0f;
+    private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);   
 
     public BackgroundAnimator(Dimension vp) { setViewport(vp); }
 
     public void setViewport(Dimension d) { this.viewport = d != null ? d : new Dimension(1200,700); rebuild(); }
 
-    public void setMode(Mode m) { if (m != mode) { mode = m; rebuild(); } }
+    public void setMode(Mode m) { 
+        Mode old = this.mode;
+        if (m!=old){
+            this.mode =m;
+            rebuild();
+            pcs.firePropertyChange("mode", old, m);
+        } 
+    }
     public Mode getMode() { return mode; }
 
     public void setLinkedMusic(boolean enabled) { linkedMusic = enabled; }
@@ -141,5 +151,13 @@ public final class BackgroundAnimator {
             case WARP     -> 2.0f;
             default       -> 0.8f;
         };
+    }
+
+    public void addPropertyChangeListener(PropertyChangeListener l) { 
+        pcs.addPropertyChangeListener(l); 
+    }
+    
+    public void removePropertyChangeListener(PropertyChangeListener l) { 
+        pcs.removePropertyChangeListener(l); 
     }
 }
