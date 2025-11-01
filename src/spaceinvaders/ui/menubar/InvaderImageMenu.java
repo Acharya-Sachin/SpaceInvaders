@@ -10,11 +10,9 @@ import spaceinvaders.controller.MenuController;
 
 public class InvaderImageMenu extends JMenu {
 
-    private MenuController c;
     
     public InvaderImageMenu(MenuController c) {
         super("Invader Image");
-        this.c = c;
 
         add(item("Invader1", () -> {
             c.setImagePreset(ImageTarget.INVADER, "/spaceinvaders/resources/images/InvaderImage.png");

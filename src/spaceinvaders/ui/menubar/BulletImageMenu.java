@@ -9,12 +9,9 @@ import spaceinvaders.controller.ImageTarget;
 import spaceinvaders.controller.MenuController;
 
 public class BulletImageMenu extends JMenu {
-
-    private MenuController c;
     
     public BulletImageMenu(MenuController c) {
         super("Bullet Image");
-        this.c = c;
 
         add(item("Triangle", () -> {
             c.setBulletKind(spaceinvaders.mediahandler.BulletStyle.Kind.TRIANGLE);

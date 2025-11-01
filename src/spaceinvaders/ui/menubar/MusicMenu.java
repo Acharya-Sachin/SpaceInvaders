@@ -9,11 +9,9 @@ import spaceinvaders.controller.MenuController;
 
 public class MusicMenu extends JMenu {
 
-    private MenuController c;
             
     public MusicMenu(MenuController c) {
         super("🎶 Music Menu");
-        this.c = c;
 
         add(item("🎮 Retro Vibe", () -> {
             c.playMusicPreset("spaceinvaders/resources/music/retro_vibe.wav");

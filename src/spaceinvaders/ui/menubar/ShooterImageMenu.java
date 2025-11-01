@@ -10,12 +10,10 @@ import spaceinvaders.controller.MenuController;
 
 public class ShooterImageMenu extends JMenu {
 
-    private MenuController c;
 
     public ShooterImageMenu(MenuController c) {
 
         super("Shooter Image");
-        this.c =c;
 
         add(item("Smiley Face", () -> {
             c.setImagePreset(ImageTarget.SHOOTER, "/spaceinvaders/resources/images/ShooterImage.png");
