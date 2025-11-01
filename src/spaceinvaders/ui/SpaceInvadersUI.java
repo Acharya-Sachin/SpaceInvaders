@@ -1,6 +1,7 @@
 package spaceinvaders.ui;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
@@ -14,6 +15,7 @@ import javax.swing.JPanel;
 import javax.swing.Timer;
 
 import spaceinvaders.controller.ShootingController;
+import spaceinvaders.mediahandler.BackgroundAnimator;
 import spaceinvaders.mediahandler.BulletStyle;
 import spaceinvaders.mediahandler.ImageSelection;
 
@@ -29,6 +31,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     private final PaintingActions paintingActions;
     private BulletStyle bulletstyle = new BulletStyle(BulletStyle.Kind.TRIANGLE);
     private final ShootingController shootingController;
+    private final BackgroundAnimator backgroundAnimator = new BackgroundAnimator(new Dimension(1500, 700));
     private int shooter_width = 50;
     private int shooter_height = 60;
     private int shooter_X_Coordinate = 200;
@@ -61,6 +64,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     // ListenerActions and add overloading
     public void actionPerformed(ActionEvent e) {
         listenerActions.updatePositions(this);
+        backgroundAnimator.advance();
         repaint();
     }
 
@@ -81,11 +85,18 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         // Could be used for character keys.
     }
 
+    public BackgroundAnimator getBackgroundAnimator(){
+        return backgroundAnimator;
+    }
+
     @Override
     // Let's move these methods into a separate PaintUI class
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         setBackground(Color.BLACK);
+
+
+        paintingActions.drawBackground(g, null, backgroundAnimator);
 
         // Draw shooter (rectangle)
         paintingActions.drawShooter(g, this);

@@ -2,13 +2,25 @@ package spaceinvaders.ui;
 
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.Image;
+
+import spaceinvaders.mediahandler.BackgroundAnimator;
 
 public class PaintingActions {
 
     public PaintingActions() {
 
     }
+    public void drawBackground(Graphics g, SpaceInvadersUI game, BackgroundAnimator bg) {
+        if (bg == null || bg.getMode() == BackgroundAnimator.Mode.OFF) return;
+        Graphics2D g2 = (Graphics2D) g;
+        g2.setColor(new Color(255, 255, 255, 200));
+        for (var s : bg.getStars()) {
+            g.setColor(s.color);
+            g.fillOval((int)s.x, (int)s.y, Math.round(s.sz), Math.round(s.sz));
+        }
+}
 
     public void drawShooter(Graphics g, SpaceInvadersUI game) {
         Image shooter_image = game.imageSelection.getShooterImage();

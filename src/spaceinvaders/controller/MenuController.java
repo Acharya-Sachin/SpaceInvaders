@@ -5,6 +5,7 @@ import java.awt.Image;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
+import spaceinvaders.mediahandler.BackgroundAnimator;
 import spaceinvaders.mediahandler.BulletStyle;
 import spaceinvaders.mediahandler.ImageSelection;
 import spaceinvaders.mediahandler.MusicPlayer;
@@ -17,6 +18,15 @@ public class MenuController {
 
     public MenuController(SpaceInvadersUI game) {
         this.game = game;
+
+        game.getBackgroundAnimator().addPropertyChangeListener(evt -> {
+        if ("mode".equals(evt.getPropertyName())) {
+            var newMode = (BackgroundAnimator.Mode) evt.getNewValue();
+        if (game.getBackgroundAnimator().isLinkedMusic()) {
+            setBackgroundMode(newMode);  // automatically play correct track
+        }
+    }
+});
     }
 
     public void setImagePreset(ImageTarget target, String resourcepath) {
@@ -100,5 +110,22 @@ public class MenuController {
     public void stopMusic() { // code to stop music
         music.stop();
         }
+
+    public void setBackgroundMode(BackgroundAnimator.Mode mode) {
+    game.getBackgroundAnimator().setMode(mode);
+    if (game.getBackgroundAnimator().isLinkedMusic()) {
+        switch (mode) {
+            case CALM     -> playMusicPreset("/spaceinvaders/resources/music/scifi_ambience.wav");
+            case PARALLAX -> playMusicPreset("/spaceinvaders/resources/music/retro_vibe.wav");
+            case WARP     -> playMusicPreset("/spaceinvaders/resources/music/battle_theme.wav");
+            case OFF      -> stopMusic();
+        }
+    }
+}
+    public void setBackgroundLinkedMusicEnabled(boolean enabled) {
+        game.getBackgroundAnimator().setLinkedMusic(enabled);
+        if (!enabled) return;
+        setBackgroundMode(game.getBackgroundAnimator().getMode());
+    }
     
 }
