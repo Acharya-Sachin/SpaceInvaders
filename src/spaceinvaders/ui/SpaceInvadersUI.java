@@ -86,6 +86,13 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         listenerActions.keyReleased(e, this);
     }
 
+    
+    @Override
+    public void keyTyped(KeyEvent e) {
+        // Not used. //required by keylistner
+    }
+
+
     public BackgroundAnimator getBackgroundAnimator(){
         return backgroundAnimator;
     }
