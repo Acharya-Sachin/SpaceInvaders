@@ -36,7 +36,10 @@ public class MenuController {
 
     public void setImagePreset(ImageTarget target, String resourcepath) {
         Image img = ImageSelection.loadImageFromResource(resourcepath);
-        if (img != null){
+         if(img == null){
+             GameExceptions.showErrorDialog("Image not found");
+        }
+        else if (img != null){
             applyImage(target,img);
         }
     }

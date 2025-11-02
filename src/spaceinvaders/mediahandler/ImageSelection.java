@@ -46,7 +46,7 @@ public class ImageSelection {
                     return img;
                 }
             }
-        } catch (IOException ignored) {
+        } catch (IOException ignored) {  //file fall back for loading the image if resource cant load
                 try {
                     File f = new File("src" + defaultResourcePath);
                     if (!f.exists()){
